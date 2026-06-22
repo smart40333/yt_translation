@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TubeSub ZH</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">字</div>
+      <div>
+        <h1>TubeSub ZH</h1>
+        <p>個人用 YouTube 中文字幕 overlay</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label class="row">
+        <span>目標語言</span>
+        <select id="targetLang">
+          <option value="zh-TW" selected>繁體中文</option>
+          <option value="zh-CN">簡體中文</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="bilingual" type="checkbox" checked />
+        <span>雙語字幕</span>
+      </label>
+      <label class="check">
+        <input id="forceRefresh" type="checkbox" />
+        <span>重新產生，不用快取</span>
+      </label>
+      <label class="check">
+        <input id="forceWhisper" type="checkbox" />
+        <span>強制聽寫音訊（跳過 YouTube 字幕）</span>
+      </label>
+    </section>
+
+    <button id="generate" class="primary">產生 / 載入中文字幕</button>
+    <button id="toggle" class="secondary">顯示 / 隱藏字幕</button>
+
+    <p id="status" class="status">請先開啟 YouTube 影片頁。</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

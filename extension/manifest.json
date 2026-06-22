@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "TubeSub ZH - Personal YouTube Chinese Subtitles",
+  "version": "0.1.0",
+  "description": "Personal-use YouTube overlay subtitles: generate Traditional Chinese subtitles from non-Chinese videos via local backend.",
+  "permissions": ["activeTab", "tabs", "storage", "scripting"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1:8766/*",
+    "http://localhost:8766/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "TubeSub ZH",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
